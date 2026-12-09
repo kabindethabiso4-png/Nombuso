@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Nombuso Johannah 🎀</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#fff0f5;font-family:'Poppins',sans-serif;color:#d63384;overflow-y:auto;scroll-behavior:smooth}
+.page{min-height:100vh;width:100%;display:none;justify-content:center;align-items:center;flex-direction:column;padding:20px;text-align:center;background:#fff0f5}
+.page.active{display:flex;animation:fade .6s ease}
+@keyframes fade{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.card{background:#ffffffee;border:2px solid #ffb6d9;border-radius:28px;padding:30px 25px;max-width:440px;width:92%;box-shadow:0 20px 60px rgba(255,77,142,.18),0 0 0 6px rgba(255,182,217,.25);max-height:92vh;overflow-y:auto}
+.typewriter{font-size:16px;line-height:1.8;min-height:100px;color:#b84d7a;white-space:pre-line}
+.cursor{display:inline-block;width:3px;height:18px;background:#ff8fbf;animation:blink .8s infinite;vertical-align:text-bottom}
+@keyframes blink{50%{opacity:0}}
+.btns{display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.btn{background:#fff;border:2px solid #ffb6d9;color:#ff6b9d;padding:12px 22px;border-radius:100px;font-weight:600;cursor:pointer;transition:.3s}
+.btn:hover{background:#ffb6d9;color:#fff;transform:translateY(-2px)}
+.btn-pink{background:linear-gradient(135deg,#ffb6d9,#ff4d8e);border:none;color:#fff;box-shadow:0 10px 25px rgba(255,107,157,.3);width:100%}
+.btn-no{position:absolute}
+#drawing{width:120px;height:120px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 3px #ffb6d9,0 10px 30px rgba(255,77,142,.2);opacity:0;transition:opacity .6s ease;object-fit:cover;margin:0 auto 15px;display:inline-block}
+.big-count{font-size:4.5rem;font-family:'Dancing Script',cursive;color:#ff4d8e}
+.memory-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0}
+.memory-item{border:2px dashed #ffb6d9;border-radius:18px;padding:10px;cursor:pointer;background:#fff0f5;transition:.3s;font-size:.88rem;color:#d63384;display:flex;flex-direction:column;align-items:center;gap:8px}
+.memory-item:hover{transform:scale(1.04) rotate(1deg);background:#fff}
+.memory-thumb{width:100%;height:110px;object-fit:contain;border-radius:12px;background:#fff}
+.zoomed{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);display:none;justify-content:center;align-items:center;z-index:999;padding:20px}
+.zoomed img{max-width:90%;max-height:80vh;border-radius:22px;border:6px solid #fff}
+.letter-text{font-family:'Caveat',cursive;font-size:20px;text-align:left;line-height:1.9;color:#6b2d4a;min-height:200px;white-space:pre-line}
+.reason{font-size:17px;margin:12px 0;min-height:28px;color:#b84d7a;background:#fff0f5;padding:12px 16px;border-radius:14px;border-left:4px solid #ffb6d9;text-align:left}
+.badge{display:inline-block;padding:6px 14px;border-radius:100px;font-size:.68rem;letter-spacing:2px;font-weight:600;background:#ffe4ee;color:#ff6b9d;border:1px solid #ffb6d9}
+</style>
+</head>
+<body>
+
+<!-- ONE SONG ONLY -->
+<audio id="mainSong" src="song.mp3" loop preload="metadata"></audio>
+<button id="musicToggle" type="button" aria-label="Toggle music" style="position:fixed;top:15px;right:15px;z-index:9999;background:#fff;border:2px solid #ffb6d9;border-radius:50%;width:46px;height:46px;cursor:pointer;font-size:20px;box-shadow:0 8px 20px rgba(255,77,142,.2)">🎀</button>
+
+<section class="page active" id="page1">
+  <div class="card">
+    <div style="font-size:1.8rem">🎀</div>
+    <span class="badge">08 DECEMBER • 19 YEARS • NOMBUSO JOHANNAH</span>
+    <div class="typewriter" id="type1"></div>
+    <div class="btns" id="btns1" style="display:none;">
+      <button class="btn" type="button" onclick="startGame()">convince me 📚</button>
+      <button class="btn btn-pink" type="button" onclick="goTo(2)">I'm ready! 💖</button>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="game">
+  <div class="card">
+    <div style="font-size:1.8rem">💅</div>
+    <h2 id="question" style="font-family:'Dancing Script';font-size:2rem;color:#ff4d8e">Why is Nombuso so pretty?</h2>
+    <div class="btns" style="position:relative;height:70px;margin-top:25px">
+      <button class="btn btn-pink" id="yesBtn" type="button" onclick="nextQ()" style="width:auto">Because Johannah is so fine 😌🎀</button>
+      <button class="btn btn-no" id="noBtn" type="button" onclick="moveNo()">Not today</button>
+    </div>
+    <p id="gameStatus" style="margin-top:15px;color:#ff8fbf;min-height:20px"></p>
+  </div>
+</section>
+
+<section class="page" id="page2">
+  <div class="card">
+    <img id="drawing" src="1000813853_2.jpg" alt="Nombuso Johannah Ngwenya">
+    <div class="typewriter" id="type2"></div>
+    <div class="btns" id="btns2" style="display:none;">
+      <button class="btn btn-pink" type="button" onclick="goTo(3)">Yes she is! 👑</button>
+      <button class="btn" id="noBtn2" type="button" onclick="noClicked()">No</button>
+    </div>
+    <p id="errorMsg" style="color:#ff4d8e;margin-top:10px;min-height:20px;font-size:.9rem"></p>
+  </div>
+</section>
+
+<section class="page" id="page3">
+  <div class="card">
+    <div id="countdownDiv">
+      <h1 class="big-count" id="bigCount">3</h1>
+      <p>Preparing your 19th gift, Nombuso... 🥺🎀</p>
+    </div>
+    <div id="letterDiv" style="display:none;">
+      <div style="font-size:1.8rem">💌</div>
+      <h1 style="font-family:'Dancing Script',cursive;color:#ff4d8e;font-size:2.1rem">For Nombuso Johannah 🥺🫶</h1>
+      <div class="letter-text" id="letterType"></div>
+      <button class="btn btn-pink" type="button" onclick="goTo(4)" style="margin-top:20px">Done Reading → Memories 💖</button>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page4">
+  <div class="card">
+    <div style="font-size:1.8rem">📸</div>
+    <h1 style="font-family:'Dancing Script';color:#ff4d8e">Johannah's Memories ♡</h1>
+    <div class="memory-grid">
+      <div class="memory-item" onclick="zoom('1000813853_2.jpg','most elagant pic of you')">
+        <img class="memory-thumb" src="1000813853_2.jpg" alt="My fav pic of you">
+        <span>My fav pic of you</span>
+      </div>
+      <div class="memory-item" onclick="zoom('1000813857_2.jpg','looking pretty')">
+        <img class="memory-thumb" src="1000813857_2.jpg" alt="perfect looks">
+        <span>perfect looks</span>
+      </div>
+      <div class="memory-item" onclick="zoom('1000813851.jpg','You looking naturally nice ')">
+        <img class="memory-thumb" src="1000813851.jpg" alt="Make up wasn't always easy">
+        <span>Make up wasn't always easy</span>
+      </div>
+      <div class="memory-item" onclick="zoom('1000813966.png','Another cute one')">
+        <img class="memory-thumb" src="1000813966.png" alt="farewell day">
+        <span>farewell day</span>
+      </div>
+      <div class="memory-item" onclick="zoom('1000813854_2.jpg','Im here now,dont blow them,just come get them')">
+        <img class="memory-thumb" src="1000813854_2.jpg" alt="Blowing kisses">
+        <span>Blowing kisses</span>
+      </div>
+      <div class="memory-item" onclick="zoom('1000813950_2.jpg','Last one')">
+        <img class="memory-thumb" src="1000813950_2.jpg" alt="Memory 6">
+        <span>Memory 6</span>
+      </div>
+    </div>
+    <p style="margin-top:15px;font-size:.9rem">Happy 19th, Nombuso Johannah — here's to you 🎀</p>
+    <button class="btn btn-pink" type="button" onclick="goTo(5)" style="margin-top:15px">Next → 19 Reasons 💖</button>
+  </div>
+</section>
+
+<section class="page" id="page5">
+  <div class="card">
+    <div style="font-size:1.8rem">🎀</div>
+    <h1 style="font-family:'Dancing Script';color:#ff4d8e">19 Reasons</h1>
+    <p style="font-size:.8rem;color:#aaa;margin-bottom:10px">For 19 years of Nombuso Johannah Ngwenya (Johanna Mokolobetsi)</p>
+    <div class="reason" id="reason"></div>
+    <button class="btn btn-pink" id="nextReasonBtn" type="button" onclick="showReason()">Next Reason 💗</button>
+    <button class="btn btn-pink" type="button" onclick="goTo(6)" id="musicBtn" style="display:none">To Final Surprise 🎀</button>
+  </div>
+</section>
+
+<section class="page" id="page6">
+  <div class="card">
+    <div style="font-size:1.8rem">🎧</div>
+    <h1 style="font-family:'Dancing Script';color:#ff4d8e">Last One</h1>
+    <div style="background:#fff0f5;border:2px dashed #ffb6d9;border-radius:18px;padding:15px;margin:15px 0">
+      <p style="font-size:.95rem">Dedicated to Nombuso Johannah at 19 🥺💖<br>Glad we can co-exist, laugh, and keep it real 🎂👑</p>
+    </div>
+    <p style="font-family:'Dancing Script';font-size:1.4rem;color:#ff8fbf">Welcome to 19, Johannah 🥺</p>
+    <a class="btn btn-pink" style="display:block;text-decoration:none;margin-top:15px;text-align:center" href="https://wa.me/?text=I've%20seen%20the%2019th%20birthday%20page%20and%20my%20reaction%20is%20...%20Thank%20you%20so%20much%20Thabiso%20🥺🎀">Text Me Your Reaction 💌</a>
+    <button class="btn" type="button" style="width:100%;margin-top:10px;border:2px solid #ffb6d9" onclick="blast()">Blow Candles Again 🎂✨</button>
+  </div>
+</section>
+
+<div class="zoomed" id="zoomed" onclick="this.style.display='none'"><div style="text-align:center"><img id="zoomImg" alt="Zoomed memory"><p id="zoomCaption" style="color:#fff;margin-top:12px;font-family:'Dancing Script';font-size:1.5rem"></p></div></div>
+
+<script>
+function goTo(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const target=document.getElementById(n==='game'?'game':'page'+n);
+  target.classList.add('active');
+  window.scrollTo(0,0);
+  if(n===2)startPage2();
+  if(n===3)startPage3();
+}
+
+const mainSong=document.getElementById('mainSong');
+const musicToggle=document.getElementById('musicToggle');
+let isPlaying=false;
+let gestureHandled=false;
+
+mainSong.volume=0.35;
+
+mainSong.addEventListener('error',()=>{
+  console.warn('Audio failed to load. Check that song.mp3 exists and is a valid MP3.',mainSong.error);
+  musicToggle.title='Audio file not found (song.mp3)';
+});
+
+async function playSong(){
+  try{
+    await mainSong.play();
+    isPlaying=true;
+    musicToggle.innerText='🔊';
+  }catch(err){
+    isPlaying=false;
+    musicToggle.innerText='🎀';
+    console.warn('Playback blocked or failed:',err);
+  }
+}
+
+function pauseSong(){
+  mainSong.pause();
+  isPlaying=false;
+  musicToggle.innerText='🎀';
+}
+
+document.addEventListener('pointerdown',function firstGesture(e){
+  if(gestureHandled)return;
+  gestureHandled=true;
+  if(e.target.closest('#musicToggle'))return;
+  if(!isPlaying&&mainSong.paused){
+    playSong();
+  }
+},{once:true});
+
+musicToggle.addEventListener('click',(e)=>{
+  e.stopPropagation();
+  gestureHandled=true;
+  if(isPlaying||!mainSong.paused){
+    pauseSong();
+  }else{
+    playSong();
+  }
+});
+
+function typeText(el,text,speed,callback){
+  let i=0;
+  el.innerHTML='';
+  let timer=setInterval(()=>{
+    el.innerHTML=text.substring(0,i)+'<span class="cursor"></span>';
+    i++;
+    if(i>text.length){
+      clearInterval(timer);
+      el.innerHTML=text;
+      if(callback)callback();
+    }
+  },speed);
+}
+
+typeText(document.getElementById('type1'),"Hi Nombuso, I'd say Johannah but I'll use my favourite one for now 🤭💞 I remembered that I can't afford a gift but I can make one, so here it is 🥺🥺... do you allow me to take a few moments to celebrate you turning 19 today?",42,()=>{document.getElementById('btns1').style.display='flex'});
+
+const questions=["Why does Johannah look so good in every pic? 💅","Is it the funny + chalant combo?","Why does 19 fit Nombuso so well? 👑","Dyk how appreciated you are this side? 🥺"];
+let qIndex=0;
+
+function startGame(){goTo('game')}
+function moveNo(){let no=document.getElementById('noBtn');no.style.left=Math.random()*150+'px';no.style.top=Math.random()*20+'px'}
+function nextQ(){
+  qIndex++;
+  if(qIndex<questions.length){
+    document.getElementById('question').innerText=questions[qIndex];
+    document.getElementById('gameStatus').innerText='Correct! Next one 😌🎀';
+  }else{
+    document.getElementById('gameStatus').innerText="Okay you're ready — let's celebrate 19...";
+    setTimeout(()=>goTo(2),1000);
+  }
+}
+
+let page2Started=false;
+function startPage2(){
+  if(page2Started)return;
+  page2Started=true;
+  const img=document.getElementById('drawing');
+  img.style.display='inline-block';
+  requestAnimationFrame(()=>{img.style.opacity='1';});
+
+  img.onerror=()=>{
+    if(!img.dataset.triedFallback){
+      img.dataset.triedFallback='1';
+      img.src='1000813851.jpg';
+    }else{
+      img.style.display='none';
+    }
+  };
+
+  typeText(
+    document.getElementById('type2'),
+    "On the 08th December 2007, Nombuso Johannah Ngwenya (Johanna Mokolobetsi) was born 🤭✨ 19 years today — pretty, funny, and real. Right? 🎀",
+    55,
+    ()=>{document.getElementById('btns2').style.display='flex'}
+  );
+}
+
+let noCount=0;
+function noClicked(){
+  noCount++;
+  let msgs=["Johannah, think again 😭","Be for real rn 🎀","Are you serious? 😅","Try again 👑","You won't deny the truth? 🥺"];
+  document.getElementById('errorMsg').innerText=msgs[Math.min(noCount-1,msgs.length-1)];
+}
+
+let page3Started=false;
+function startPage3(){
+  if(page3Started)return;
+  page3Started=true;
+  let count=3;
+  document.getElementById('bigCount').innerText=count;
+  let interval=setInterval(()=>{
+    count--;
+    document.getElementById('bigCount').innerText=count;
+    if(count<=0){
+      clearInterval(interval);
+      if(!isPlaying){
+        mainSong.currentTime=0;
+        playSong();
+      }
+      document.getElementById('countdownDiv').innerHTML="<p style='color:#ff8fbf'>Take a deep breath and reveal 🙂‍↔️🎀</p>";
+      setTimeout(()=>{
+        document.getElementById('countdownDiv').style.display='none';
+        document.getElementById('letterDiv').style.display='block';
+        typeText(document.getElementById('letterType'),`Hi , Nombuso
+I'd say Johannah but I'll use my favourite one for now🤭..i remembered that i can't afford a gift but i can make one so ...here it s 🥺🥺
+
+Uhm... I have alot to say and i will try to be all honest for now 🥺just allow me to and ...🥺🥺 it's just wishing you a happy birthday and ...
+
+Well,Im so proud of us for co-existing after what i did to you, You're such a great funny and again great soul.
+I appreciate you everyday and you have to know you're appreciated this side🥺🥺
+
+Also...
+I hope you had such a great day eyy🥺i am just a lil bit sad that what im getting you isn't Solid but it will be a little corner of the internet that will be dedicated to you Nd it will remind you that at you were once 19 nd had a late birthday gift🥺🥺🤭
+
+Uhm... Johannah,19 might  be scary as the internet says but remember that ... you're you and you're not going to experience what the internet says...but one thing i can assure you is that ..
+Nothing comes easier and now reality will hit you even harder...not that the goals you're going after are impossible, it's just blurry and there's no cheat to reality...we need to sacrifice to make it...
+
+I wish i can give you my nonchalant brain but well🤣you being chalant towards everything is the greatest thing that makes you YOU🥺🤭I love that about you 🥺🥹🥹but please ,you need to learn to not allow everything mess with your head🥺🥺
+
+I appreciate the fact that you come to me at cases nd trust me with your raw feelings, that means something 🥺🥺🔥 I'm glad i can be trusted by You🥺🥺
+But i gotta be honest for the moment that sometimes i feel like you allow even the smallest thing hurt you while you can just look the other way round...im glad I don't lie at that moment,but
+..i so wish you can learn that fr🥺🥺 nothing defines you other that you and what you do...not what one says or thinks about you 🥺🥺
+
+Uhm...also.
+I hope you believe me when i say you look so pretty🤭🥵❤️coz damn..you be looking so fine on those pics 🤭🥺🥹coz you're def what I'd define as a pretty gorgeous ,slender,not that light yet average toned colour,and ,..you have one of my weaknesses bandla🤭😛🤣IBELE🥺
+
+I'm sure you know all that but im just telling you njena because 😛🤭🤣...
+Uhm before i start yapping around with what i shouldn't🤭🥹🥹...
+
+Just know that you're loved and appreciated..🥺🥺🥺and you're the best..,ohh as a friend obviously,🙇‍♂️😛🥹not really but yeah 🥺🥺
+
+Uhm thanks for the call btw,Im glad you offered to and your curiosity is onother level fr🤣🤣 it's nothing much njena...just this 🥺🥺🥺`,28);
+        setTimeout(()=>{confetti({particleCount:180,spread:80,origin:{y:.6},colors:['#ff8fab','#ff4d8e','#ffd6e7']})},500);
+      },1200);
+    }
+  },1000);
+}
+
+const reasons=[
+  "1. You're so pretty & fine in pics 🤭❤️",
+  "2. You're genuinely funny",
+  "3. You have a great soul",
+  "4. You're chalant in the best way 🥺🤭",
+  "5. You're slender with that average tone",
+  "6. You trust me with your raw feelings 🥺🔥",
+  "7. Your curiosity is on another level 🤣🤣",
+  "8. We co-exist and keep it real",
+  "9. You bring real energy every time",
+  "10. You're easy to talk to",
+  "11. You don't fake being someone else",
+  "12. You care deeply about things",
+  "13. You keep things interesting",
+  "14. You're appreciated everyday this side",
+  "15. You make ordinary moments memorable",
+  "16. You have goals you're chasing",
+  "17. You're 19 and stepping into a big chapter",
+  "18. Again, you look so pretty 🥺🥹",
+  "19. You're loved and appreciated, Johannah 🥺🎀"
+];
+let rIndex=0;
+
+function showReason(){
+  if(rIndex<reasons.length){
+    typeText(document.getElementById('reason'),reasons[rIndex],35);
+    rIndex++;
+  }
+  if(rIndex>=reasons.length){
+    document.getElementById('nextReasonBtn').style.display='none';
+    document.getElementById('musicBtn').style.display='block';
+  }
+}
+
+function zoom(src,caption){
+  document.getElementById('zoomImg').src=src;
+  document.getElementById('zoomCaption').innerText=caption;
+  document.getElementById('zoomed').style.display='flex';
+}
+
+function blast(){
+  confetti({particleCount:220,spread:90,origin:{y:.65},colors:['#ff4d8e','#ff8fab','#ffd6e7','#ffffff']});
+}
+</script>
+</body>
+</html>
